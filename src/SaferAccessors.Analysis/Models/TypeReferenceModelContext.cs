@@ -40,9 +40,17 @@ internal sealed class TypeReferenceModelContext
 						null :
 					null;
 			this.Name = type.Name;
-			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext.SemanticModel.Compilation);
+			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext	.SemanticModel.Compilation);
 			this.SymbolKind = type.Kind;
 			this.IsStatic = type.IsStatic;
+			this.IsAccessible = type.DeclaredAccessibility != Accessibility.Public &&
+				!type.ContainingAssembly.GivesAccessTo(modelContext.SemanticModel.Compilation.Assembly);
+
+			if (!this.IsAccessible)
+			{
+				// TODO: This will need to change to support generic naming correctly.
+				this.AccessibleName = this.FullyQualifiedName;
+			}
 
 			if (type is INamedTypeSymbol namedTypeSymbol)
 			{
@@ -66,8 +74,10 @@ internal sealed class TypeReferenceModelContext
 
 		public override string ToString() => this.FullyQualifiedName;
 
+		public string? AccessibleName { get; }
 		public EquatableArray<Constraints> Constraints { get; }
 		public string FullyQualifiedName { get; }
+		public bool IsAccessible { get; }
 		public bool IsGeneric { get; }
 		public bool IsStatic { get; }
 		public string Name { get; }

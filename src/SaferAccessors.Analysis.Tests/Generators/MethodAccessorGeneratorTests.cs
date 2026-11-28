@@ -30,10 +30,16 @@ internal static class MethodAccessorGeneratorTests
 			{
 				extension(global::Test self)
 				{
-					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "GetValue")]
-					public extern int GetValue<T>(T key) where T : struct;
+					public int GetValue<T>(T key) where T : struct =>
+						TestAccessors.GetValue<T>(self, key);
 				}
 				
+				private static class TestAccessors
+				{
+					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "GetValue")]
+					public static extern int GetValue<T>(global::Test self, T key) where T : struct;
+					
+				}
 			}
 			
 			""";

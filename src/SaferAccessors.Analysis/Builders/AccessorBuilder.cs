@@ -73,47 +73,47 @@ internal sealed class AccessorBuilder
 			PropertyAccessorBuilder.Build(indentWriter, property, type, extensionTargets);
 		}
 
-		// TODO: If the type is generic,
 		// build the private nested static class that contains
 		// the attributed members.
 
-		if (type.IsGeneric)
+		var typeConstraints =
+			type.Constraints.Length > 0 ?
+				$" {string.Join(" ", type.Constraints)}" :
+				null;
+		var typeParameterNames =
+			type.IsGeneric ?
+				$"<{type.TypeParameterNames}>" :
+				null;
+
+		indentWriter.WriteLines(
+			$$"""
+			private static class {{type.Name}}Accessors{{typeParameterNames}}{{typeConstraints}}
+			{
+			""");
+		indentWriter.Indent++;
+
+		foreach (var field in this.Model.Fields)
 		{
-			var typeConstraints =
-				type.Constraints.Length > 0 ?
-					$" {string.Join(" ", type.Constraints)}" :
-					"";
-
-			indentWriter.WriteLines(
-				$$"""
-				private static class {{type.Name}}Accessors<{{type.TypeParameterNames}}>{{typeConstraints}}
-				{
-				""");
-			indentWriter.Indent++;
-
-			foreach (var field in this.Model.Fields)
-			{
-				FieldAccessorBuilder.BuildGenericAccessor(indentWriter, field, extensionTargets);
-			}
-
-			foreach (var constructor in this.Model.Constructors)
-			{
-				ConstructorAccessorBuilder.BuildGenericAccessor(indentWriter, constructor, type);
-			}
-
-			foreach (var method in this.Model.Methods)
-			{
-				MethodAccessorBuilder.BuildGenericAccessor(indentWriter, method, extensionTargets);
-			}
-
-			foreach (var property in this.Model.Properties)
-			{
-				PropertyAccessorBuilder.BuildGenericAccessor(indentWriter, property, extensionTargets);
-			}
-
-			indentWriter.Indent--;
-			indentWriter.WriteLine("}");
+			FieldAccessorBuilder.BuildAccessor(indentWriter, field, extensionTargets);
 		}
+
+		foreach (var constructor in this.Model.Constructors)
+		{
+			ConstructorAccessorBuilder.BuildAccessor(indentWriter, constructor, type);
+		}
+
+		foreach (var method in this.Model.Methods)
+		{
+			MethodAccessorBuilder.BuildAccessor(indentWriter, method, extensionTargets);
+		}
+
+		foreach (var property in this.Model.Properties)
+		{
+			PropertyAccessorBuilder.BuildAccessor(indentWriter, property, extensionTargets);
+		}
+
+		indentWriter.Indent--;
+		indentWriter.WriteLine("}");
 
 		indentWriter.Indent--;
 		indentWriter.WriteLine("}");

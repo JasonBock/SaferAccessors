@@ -5,8 +5,10 @@ namespace SaferAccessors.Analysis.Models;
 internal interface ITypeReferenceModel
 	: IEquatable<ITypeReferenceModel>, IComparable<ITypeReferenceModel>
 {
+	internal string? AccessibleName { get; }
 	internal EquatableArray<Constraints> Constraints { get; }
 	internal string FullyQualifiedName { get; }
+	internal bool IsAccessible { get; }
 	internal bool IsGeneric { get; }
 	internal bool IsStatic { get; }
 	internal string Name { get; }
