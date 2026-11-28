@@ -90,17 +90,18 @@ Anyway ...
 
 * DONE - Create an `AccessibleTypeName` as `string?`, only set if `IsAccessible` is `false`, sans generics
 * DONE - Create a `IsAccessible` property on `ITypeReferenceModel`
-* Let's restructure the building such that the extension members always forward to the "Accessor" type. That'll make things more consistent
-    * DONE (?) - Methods
-    * DONE (?) - Properties
-    * DONE (?) - Constructors
-    * DONE (?) - Fields
+* DONE - Let's restructure the building such that the extension members always forward to the "Accessor" type. That'll make things more consistent
+    * DONE - Methods
+    * DONE - Properties
+    * DONE - Constructors
+    * DONE - Fields
 * When declarating types in property values, return values and parameters, this can be used to determine if `[UnsafeAccessorType]` should be used.
     * Methods
     * Properties
     * Constructors
     * Note: Can't do fields
 * Now add generics to `AccessibleTypeName`
+* Rerun benchmark tests
 
 FUTURE TODO:
-* Add issue for proxy generation when needed.
+* ISSUE ADDED - Add issue for proxy generation when needed.
