@@ -47,10 +47,16 @@ internal static class SaferAccessorsGeneratorTests
 			{
 				extension(global::Holder self)
 				{
-					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "ProcessData")]
-					public extern void ProcessData(global::Identity data);
+					public void ProcessData(object data) =>
+						HolderAccessors.ProcessData(self, data);
 				}
 				
+				private static class HolderAccessors
+				{
+					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "ProcessData")]
+					public static extern void ProcessData(global::Holder self, [global::System.Runtime.CompilerServices.UnsafeAccessorType("Identity, Source")] object data);
+					
+				}
 			}
 			
 			""";

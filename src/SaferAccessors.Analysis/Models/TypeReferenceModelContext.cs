@@ -40,16 +40,16 @@ internal sealed class TypeReferenceModelContext
 						null :
 					null;
 			this.Name = type.Name;
-			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext	.SemanticModel.Compilation);
+			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext.SemanticModel.Compilation);
 			this.SymbolKind = type.Kind;
 			this.IsStatic = type.IsStatic;
-			this.IsAccessible = type.DeclaredAccessibility != Accessibility.Public &&
-				!type.ContainingAssembly.GivesAccessTo(modelContext.SemanticModel.Compilation.Assembly);
+			this.IsAccessible = type.DeclaredAccessibility == Accessibility.Public ||
+				type.ContainingAssembly.GivesAccessTo(modelContext.SemanticModel.Compilation.Assembly);
 
 			if (!this.IsAccessible)
 			{
 				// TODO: This will need to change to support generic naming correctly.
-				this.AccessibleName = this.FullyQualifiedName;
+				this.AccessibleName = $"{type.GetFullyQualifiedName(modelContext.SemanticModel.Compilation, includeGlobalPrefix: false)}, {type.ContainingAssembly.MetadataName}";
 			}
 
 			if (type is INamedTypeSymbol namedTypeSymbol)

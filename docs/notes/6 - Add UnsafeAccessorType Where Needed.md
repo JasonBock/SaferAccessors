@@ -88,6 +88,14 @@ That would be very cool, but that's a feature unto itself, so I'll add an issue 
 
 Anyway ...
 
+BTW go back into the Discord channel and find my question about `extension` definitions and `extern` methods.
+
+Question about [UnsafeAccessor] and generics. I can create extension methods marked with extern for members that exist on non-generic types. But if the type is generic, it doesn't work. I have to resort to using a static generic class and pass in the instance value explicitly. I feel like the extension definition approach should work as it's effectively a static method as well, but I could be missing something.
+
+Is there a reason why this doesn't work? Or should it?
+
+.NET Lab example link: https://lab.razor.fyi/#vVJLSgNBEEV0kemVeIIiqxkIg_skEyRIgj-CGREUwXZSSRp6ukNXT1RCjqUX8ALewQuIJ5CYz0wmn4WCq-7XVNf7VLGvAmMto3uGx35EBx-FhITqQfuZLMZllkX-ZaKsiNGv63ggJJo2mqGIkMqMDbmBgdEREmkDVVD4CK05dr0yq2tFWqJ_bYTFM6HQXZT7dS6jRHKLbrGJUuqi581a9lChEVEr17mRe66QNUL1gvVE-eqjaHrS_FtGQJ6wBBlJq63z5RusDJIHKSKIJCdKY2EjBgAwMGLILYJQFtLvU2kw5DJBD6rB9OY30DY59eu6gxOz41zvlWDCYCtLmCeoLTNArQaHWRqy3K46OX6yqEhoRWzEHJwjN50boex6zBkxx7m9UsS7OJ-CuwxPher452j7ulOCCx4jVKG4EFz07pjjzLRMeIzalluZOeNN4vNRbfBQCYOVBaqEwf8ZCn_hJd3wxfz_KvJnh5ao16rdFFUJUh_jk12TqBun8Pr2-f7S39-73_kG
+
 * DONE - Create an `AccessibleTypeName` as `string?`, only set if `IsAccessible` is `false`, sans generics
 * DONE - Create a `IsAccessible` property on `ITypeReferenceModel`
 * DONE - Let's restructure the building such that the extension members always forward to the "Accessor" type. That'll make things more consistent

@@ -27,30 +27,14 @@ internal static class ITypeSymbolExtensions
 			return string.Join(".", namespaces);
 		}
 
-		internal string GetFullyQualifiedName(Compilation compilation, bool includeNullableAnnotation = true)
+		internal string GetFullyQualifiedName(Compilation compilation, bool includeGlobalPrefix = true)
 		{
 			const string GlobalPrefix = "global::";
 
 			var symbolFormatter = SymbolDisplayFormat.FullyQualifiedFormat.AddMiscellaneousOptions(
 					SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
 
-			if (includeNullableAnnotation)
-			{
-				symbolFormatter = symbolFormatter.AddMiscellaneousOptions(
-					SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-			}
-			else
-			{
-				symbolFormatter = symbolFormatter.RemoveMiscellaneousOptions(
-					SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
-			}
-
 			var symbolName = self.ToDisplayString(symbolFormatter);
-
-			if (!includeNullableAnnotation && symbolName.EndsWith("?"))
-			{
-				symbolName = symbolName.Substring(0, symbolName.Length - 1);
-			}
 
 			// If the symbol name has "global::" at the start,
 			// then see if the type's assembly has at least one alias.
@@ -61,7 +45,7 @@ internal static class ITypeSymbolExtensions
 			// type arguments need aliases. I should add a test for that to see
 			// what ToDisplayString() would do in that case.
 
-			if (symbolName.StartsWith(GlobalPrefix))
+			if (includeGlobalPrefix && symbolName.StartsWith(GlobalPrefix))
 			{
 				var aliases = compilation.GetMetadataReference(self.ContainingAssembly)?.Properties.Aliases ?? [];
 
@@ -69,6 +53,10 @@ internal static class ITypeSymbolExtensions
 				{
 					symbolName = $"{aliases[0]}::{symbolName.Remove(0, GlobalPrefix.Length)}";
 				}
+			}
+			else if (!includeGlobalPrefix && symbolName.StartsWith(GlobalPrefix))
+			{
+				symbolName = symbolName.Remove(0, GlobalPrefix.Length);
 			}
 
 			return symbolName;

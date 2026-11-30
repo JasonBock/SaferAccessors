@@ -10,7 +10,8 @@
   </Folder>
   <Project Path="SaferAccessors.Analysis.Tests/SaferAccessors.Analysis.Tests.csproj" />
   <Project Path="SaferAccessors.Analysis/SaferAccessors.Analysis.csproj" />
-  <Project Path="SaferAccessors.IntegrationTests/SaferAccessors.IntegrationTests.csproj" />
+  <Project Path="SaferAccessors.Analysis.IntegrationTests.Referenced/SaferAccessors.Analysis.IntegrationTests.Referenced.csproj" />
+  <Project Path="SaferAccessors.Analysis.IntegrationTests/SaferAccessors.Analysis.IntegrationTests.csproj" />
   <Project Path="SaferAccessors.Package/SaferAccessors.Package.csproj" />
   <Project Path="SaferAccessors.Performance/SaferAccessors.Performance.csproj" />
   <Project Path="SaferAccessors.Tests/SaferAccessors.Tests.csproj" />

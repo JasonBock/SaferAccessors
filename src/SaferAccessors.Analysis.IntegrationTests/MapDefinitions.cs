@@ -1,4 +1,5 @@
-﻿[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.ConstructorAccessorGeneratorTestTypes.Test))]
+﻿[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::Csla.ApplicationContext))]
+[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.ConstructorAccessorGeneratorTestTypes.Test))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.ConstructorAccessorGeneratorTestTypes.Test<>))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.FieldAccessorGeneratorTestTypes.TestWithEditableInstance))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.FieldAccessorGeneratorTestTypes.TestWithEditableInstance<>))]
@@ -27,3 +28,4 @@
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.PropertyAccessorGeneratorTestTypes.TestWithStatic<>))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.PropertyAccessorGeneratorTestTypes.TestWithStaticDeclaredOnStaticType))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.PropertyAccessorGeneratorTestTypes.TestWithStaticDeclaredOnStaticType<>))]
+[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.Referenced.Holder))]

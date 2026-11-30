@@ -8,7 +8,8 @@ internal static class MethodAccessorBuilder
 {
 	internal static void Build(IndentedTextWriter indentWriter, MethodModel method, ITypeReferenceModel type, ExtensionTargets extensionTargets)
 	{
-		var parameters = string.Join(", ", method.Parameters.Select(parameter => $"{parameter.Type.FullyQualifiedName} {parameter.Name}"));
+		var parameters = string.Join(", ", 
+			method.Parameters.Select(parameter => $"{(parameter.Type.IsAccessible ? parameter.Type.FullyQualifiedName : "object")} {parameter.Name}"));
 		var parameterNames = string.Join(", ", method.Parameters.Select(parameter => parameter.Name));
 		var methodTypeParameterNames =
 			method.TypeParameterNames is not null ?
@@ -57,7 +58,15 @@ internal static class MethodAccessorBuilder
 	internal static void BuildAccessor(IndentedTextWriter indentWriter, MethodModel method, ExtensionTargets extensionTargets)
 	{
 		var accessorKind = method.IsStatic ? "StaticMethod" : "Method";
-		var parameters = string.Join(", ", method.Parameters.Select(parameter => $"{parameter.Type.FullyQualifiedName} {parameter.Name}"));
+		var parameters = string.Join(", ", 
+			method.Parameters.Select(parameter =>
+			{
+				var parameterType =
+					parameter.Type.IsAccessible ?
+						parameter.Type.FullyQualifiedName :
+						$"""[global::System.Runtime.CompilerServices.UnsafeAccessorType("{parameter.Type.AccessibleName}")] object""";
+				return $"{parameterType} {parameter.Name}";
+			}));
 		var methodTypeParameterNames =
 			method.TypeParameterNames is not null ?
 			$"<{method.TypeParameterNames}>" :
