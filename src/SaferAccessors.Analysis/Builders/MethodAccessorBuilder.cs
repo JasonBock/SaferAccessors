@@ -8,7 +8,7 @@ internal static class MethodAccessorBuilder
 {
 	internal static void Build(IndentedTextWriter indentWriter, MethodModel method, ITypeReferenceModel type, ExtensionTargets extensionTargets)
 	{
-		var parameters = string.Join(", ", 
+		var parameters = string.Join(", ",
 			method.Parameters.Select(parameter => $"{(parameter.Type.IsAccessible ? parameter.Type.FullyQualifiedName : "object")} {parameter.Name}"));
 		var parameterNames = string.Join(", ", method.Parameters.Select(parameter => parameter.Name));
 		var methodTypeParameterNames =
@@ -28,6 +28,10 @@ internal static class MethodAccessorBuilder
 			method.Constraints.Length > 0 ?
 				$" {string.Join(" ", method.Constraints)}" :
 				null;
+		var returnType =
+			method.ReturnType.IsAccessible ?
+				method.ReturnType.FullyQualifiedName :
+				"object";
 
 		if (method.IsStatic)
 		{
@@ -35,7 +39,7 @@ internal static class MethodAccessorBuilder
 				$$"""
 				extension{{typeParameterNames}}({{type.FullyQualifiedName}}){{typeConstraints}}
 				{
-					public static {{method.ReturnType.FullyQualifiedName}} {{method.Name}}{{methodTypeParameterNames}}({{parameters}}){{methodConstraints}} =>
+					public static {{returnType}} {{method.Name}}{{methodTypeParameterNames}}({{parameters}}){{methodConstraints}} =>
 						{{type.Name}}Accessors{{typeParameterNames}}.{{method.Name}}{{methodTypeParameterNames}}((null as {{extensionTargets.SelfTargeting}})!, {{parameterNames}});
 				}
 
@@ -47,7 +51,7 @@ internal static class MethodAccessorBuilder
 				$$"""
 				extension{{typeParameterNames}}({{extensionTargets.SelfReference}}){{typeConstraints}}
 				{
-					public {{method.ReturnType.FullyQualifiedName}} {{method.Name}}{{methodTypeParameterNames}}({{parameters}}){{methodConstraints}} =>
+					public {{returnType}} {{method.Name}}{{methodTypeParameterNames}}({{parameters}}){{methodConstraints}} =>
 						{{type.Name}}Accessors{{typeParameterNames}}.{{method.Name}}{{methodTypeParameterNames}}(self, {{parameterNames}});
 				}
 
@@ -58,7 +62,7 @@ internal static class MethodAccessorBuilder
 	internal static void BuildAccessor(IndentedTextWriter indentWriter, MethodModel method, ExtensionTargets extensionTargets)
 	{
 		var accessorKind = method.IsStatic ? "StaticMethod" : "Method";
-		var parameters = string.Join(", ", 
+		var parameters = string.Join(", ",
 			method.Parameters.Select(parameter =>
 			{
 				var parameterType =
@@ -77,10 +81,21 @@ internal static class MethodAccessorBuilder
 				$" {string.Join(" ", method.Constraints)}" :
 				"";
 
+		var returnType =
+			method.ReturnType.IsAccessible ?
+				method.ReturnType.FullyQualifiedName :
+				"object";
+
+		if (!method.ReturnType.IsAccessible)
+		{
+			indentWriter.WriteLine(
+				 $"""[return: global::System.Runtime.CompilerServices.UnsafeAccessorType("{method.ReturnType.AccessibleName}")]""");
+		}
+
 		indentWriter.WriteLines(
 			$$"""
 			[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.{{accessorKind}}, Name = "{{method.Name}}")]
-			public static extern {{method.ReturnType.FullyQualifiedName}} {{method.Name}}{{methodTypeParameterNames}}({{extensionTargets.SelfReference}}, {{parameters}}){{methodConstraints}};
+			public static extern {{returnType}} {{method.Name}}{{methodTypeParameterNames}}({{extensionTargets.SelfReference}}, {{parameters}}){{methodConstraints}};
 
 			""");
 	}
