@@ -27,4 +27,14 @@ internal static class SaferAccessorsGeneratorTests
 		var holder = new Holder();
 		Assert.That(holder.ProcessData(identity, "value"), Is.EqualTo(5));
 	}
+
+	[Test]
+	public static void InvokeWithGenericPrivateTypeUsedInParameterWithTypeParameter()
+	{
+		var identityType = Type.GetType("SaferAccessors.Analysis.IntegrationTests.Referenced.GenericIdentity`1, SaferAccessors.Analysis.IntegrationTests.Referenced")!;
+		identityType = identityType.MakeGenericType([typeof(string)]);
+		var identity = Activator.CreateInstance(identityType)!;
+		var holder = new GenericHolder<string>();
+		Assert.That(holder.ProcessFromTypeUsingIdentity(identity, "value"), Is.EqualTo(5));
+	}
 }

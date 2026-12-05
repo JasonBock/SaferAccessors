@@ -43,8 +43,7 @@ internal sealed class TypeReferenceModelContext
 			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext.SemanticModel.Compilation);
 			this.SymbolKind = type.Kind;
 			this.IsStatic = type.IsStatic;
-			this.IsAccessible = type.DeclaredAccessibility == Accessibility.Public ||
-				type.ContainingAssembly.GivesAccessTo(modelContext.SemanticModel.Compilation.Assembly);
+			this.IsAccessible = type.IsAccessible(modelContext.SemanticModel.Compilation.Assembly);
 
 			if (type is INamedTypeSymbol namedTypeSymbol)
 			{
