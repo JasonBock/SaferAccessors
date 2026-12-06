@@ -8,6 +8,11 @@ internal static class ISymbolExtensions
 	{
 		internal bool IsAccessible(IAssemblySymbol assembly)
 		{
+			if (self.Kind == SymbolKind.TypeParameter)
+			{
+				return true;
+			}
+
 			if (self.DeclaredAccessibility == Accessibility.Public)
 			{
 				return true;

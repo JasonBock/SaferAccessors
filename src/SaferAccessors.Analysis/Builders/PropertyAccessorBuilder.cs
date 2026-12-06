@@ -1,6 +1,7 @@
 ﻿using SaferAccessors.Analysis.Extensions;
 using SaferAccessors.Analysis.Models;
 using System.CodeDom.Compiler;
+using System.Reflection.Metadata;
 
 namespace SaferAccessors.Analysis.Builders;
 
@@ -12,6 +13,10 @@ internal static class PropertyAccessorBuilder
 			type.IsGeneric ?
 				$"<{type.TypeParameterNames}>" :
 				null;
+		var propertyType = 
+			property.Type.IsAccessible ? 
+				property.Type.FullyQualifiedName : 
+				"object";
 
 		if (property.IsStatic)
 		{
@@ -19,7 +24,7 @@ internal static class PropertyAccessorBuilder
 				$$"""
 				extension{{typeParameterNames}}({{type.FullyQualifiedName}})
 				{
-					public static {{property.Type.FullyQualifiedName}} {{property.Name}}
+					public static {{propertyType}} {{property.Name}}
 					{
 				""");
 			indentWriter.Indent += 2;
@@ -75,14 +80,21 @@ internal static class PropertyAccessorBuilder
 
 	internal static void BuildAccessor(IndentedTextWriter indentWriter, PropertyModel property, ExtensionTargets extensionTargets)
 	{
-		var accessorKind = property.IsStatic ? "StaticMethod" : "Method";
+		var propertyType = 
+			property.Type.IsAccessible ? 
+				property.Type.FullyQualifiedName :
+				$"""[global::System.Runtime.CompilerServices.UnsafeAccessorType("{property.Type.AccessibleName}")] object""";
+		var accessorKind = 
+			property.IsStatic ? 
+				"StaticMethod" : 
+				"Method";	
 
 		if (property.HasGet)
 		{
 			indentWriter.WriteLines(
 				$$"""
 				[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.{{accessorKind}}, Name = "get_{{property.Name}}")]
-				public static extern {{property.Type.FullyQualifiedName}} Get{{property.Name}}({{extensionTargets.SelfReference}});
+				public static extern {{propertyType}} Get{{property.Name}}({{extensionTargets.SelfReference}});
 				
 				""");
 		}
@@ -92,7 +104,7 @@ internal static class PropertyAccessorBuilder
 			indentWriter.WriteLines(
 				$$"""
 				[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.{{accessorKind}}, Name = "set_{{property.Name}}")]
-				public static extern void Set{{property.Name}}({{extensionTargets.SelfReference}}, {{property.Type.FullyQualifiedName}} value);
+				public static extern void Set{{property.Name}}({{extensionTargets.SelfReference}}, {{propertyType}} value);
 				
 				""");
 		}

@@ -36,13 +36,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "set_Id")]
 					public static extern void SetId(global::Test self, int value);
 					
 				}
-				
 			}
 			
 			""";
@@ -83,13 +82,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "get_Id")]
 					public static extern int GetId(global::Test self);
 					
 				}
-				
 			}
 			
 			""";
@@ -130,13 +128,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "set_Id")]
 					public static extern void SetId(global::Test self, int value);
 					
 				}
-				
 			}
 			
 			""";
@@ -227,13 +224,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "get_Id")]
 					public static extern int GetId(global::Test self);
 					
 				}
-				
 			}
 			
 			""";
@@ -274,13 +270,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "set_Id")]
 					public static extern void SetId(global::Test self, int value);
 					
 				}
-				
 			}
 			
 			""";
@@ -371,13 +366,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "get_Id")]
 					public static extern int GetId([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self);
 					
 				}
-				
 			}
 			
 			""";
@@ -418,13 +412,12 @@ internal static class PropertyAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "set_Id")]
 					public static extern void SetId([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self, int value);
 					
 				}
-				
 			}
 			
 			""";

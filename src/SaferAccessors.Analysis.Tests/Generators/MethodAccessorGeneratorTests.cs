@@ -119,10 +119,16 @@ internal static class MethodAccessorGeneratorTests
 			{
 				extension(global::Test self)
 				{
-					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "GetValue")]
-					public extern int GetValue(string key);
+					public int GetValue(string key) =>
+						TestAccessors.GetValue(self, key);
 				}
 				
+				private static class TestAccessors
+				{
+					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "GetValue")]
+					public static extern int GetValue(global::Test self, string key);
+					
+				}
 			}
 			
 			""";
@@ -157,10 +163,16 @@ internal static class MethodAccessorGeneratorTests
 			{
 				extension(global::Test self)
 				{
-					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "Compute")]
-					public extern int Compute<T>(T value);
+					public int Compute<T>(T value) =>
+						TestAccessors.Compute<T>(self, value);
 				}
 				
+				private static class TestAccessors
+				{
+					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Method, Name = "Compute")]
+					public static extern int Compute<T>(global::Test self, T value);
+					
+				}
 			}
 			
 			""";
@@ -289,12 +301,12 @@ internal static class MethodAccessorGeneratorTests
 						TestAccessors.GetValue((null as global::Test)!, key);
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "GetValue")]
 					public static extern int GetValue(global::Test self, string key);
+					
 				}
-				
 			}
 			
 			""";
@@ -333,12 +345,12 @@ internal static class MethodAccessorGeneratorTests
 						TestAccessors.Compute<T>((null as global::Test)!, value);
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "Compute")]
 					public static extern int Compute<T>(global::Test self, T value);
+					
 				}
-				
 			}
 			
 			""";
@@ -467,12 +479,12 @@ internal static class MethodAccessorGeneratorTests
 						TestAccessors.GetValue((null as object)!, key);
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "GetValue")]
 					public static extern int GetValue([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self, string key);
+					
 				}
-				
 			}
 			
 			""";
@@ -511,12 +523,12 @@ internal static class MethodAccessorGeneratorTests
 						TestAccessors.Compute<T>((null as object)!, value);
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticMethod, Name = "Compute")]
 					public static extern int Compute<T>([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self, T value);
+					
 				}
-				
 			}
 			
 			""";

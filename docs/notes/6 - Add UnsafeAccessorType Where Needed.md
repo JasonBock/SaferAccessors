@@ -161,11 +161,15 @@ TODO:
     * DONE - Methods
     * Properties
     * Constructors
-    * Note: Can't do fields
 * Now add generics to `AccessibleTypeName`. I'll need to track if a `TypeReferenceModel` is a `TypeKind.TypeParameter` or not, and if it is, does it come from the type or method, and what arity it is. Will need to do a bit of experimenting here to figure this all out. Once this is done, it should "just work".
-    * 
+    * DONE - Methods
+        * `ProcessFromMethodUsingIdentity` - really need to test this!
+    * Properties
+    * Constructors
+* Need a `IsAccessible` extension property on `ITypeSymbol` because for different type kinds, it can get to be quite convoluted. For example, a type parameter that's used from another type parameter or other odd cases.
 * Filter the list of members such that those members that use a non-public value type cannot be processed.
 * Rerun benchmark tests
+* Add tests for `ISymbolExtensions.IsAccessible()`
 
 FUTURE TODO:
 * ISSUE ADDED - Add issue for proxy generation when needed.

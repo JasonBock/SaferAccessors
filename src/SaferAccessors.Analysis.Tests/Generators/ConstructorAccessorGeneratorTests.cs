@@ -31,10 +31,16 @@ internal static class ConstructorAccessorGeneratorTests
 			{
 				extension(global::Test)
 				{
+					public static global::Test New(string key, global::System.Guid id) =>
+						TestAccessors.New(key, id);
+				}
+					
+				private static class TestAccessors
+				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Constructor)]
 					public extern static global::Test New(string key, global::System.Guid id);
+						
 				}
-				
 			}
 			
 			""";
@@ -73,7 +79,7 @@ internal static class ConstructorAccessorGeneratorTests
 					public static global::Test<T> New(T key, global::System.Guid id) =>
 						TestAccessors<T>.New(key, id);
 				}
-				
+					
 				private static class TestAccessors<T>
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Constructor)]

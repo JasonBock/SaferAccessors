@@ -37,12 +37,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Field, Name = "id")]
 					public static extern ref int id(global::Test self);
+						
 				}
-				
 			}
 			
 			""";
@@ -83,12 +83,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.Field, Name = "id")]
 					public static extern ref int id(global::Test self);
+						
 				}
-				
 			}
 			
 			""";
@@ -177,12 +177,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticField, Name = "id")]
 					public static extern ref int id(global::Test self);
+						
 				}
-				
 			}
 			
 			""";
@@ -223,12 +223,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticField, Name = "id")]
 					public static extern ref int id(global::Test self);
+						
 				}
-				
 			}
 			
 			""";
@@ -317,12 +317,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticField, Name = "id")]
 					public static extern ref int id([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self);
+						
 				}
-				
 			}
 			
 			""";
@@ -363,12 +363,12 @@ internal static class FieldAccessorGeneratorTests
 					}
 				}
 				
-				private static partial class TestAccessors
+				private static class TestAccessors
 				{
 					[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.StaticField, Name = "id")]
 					public static extern ref int id([global::System.Runtime.CompilerServices.UnsafeAccessorType("Test")] object? self);
+						
 				}
-				
 			}
 			
 			""";
