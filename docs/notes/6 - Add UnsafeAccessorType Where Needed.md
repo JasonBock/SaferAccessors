@@ -167,8 +167,8 @@ TODO:
     * DONE - Properties
     * DONE - Constructors
 * DONE - Need a `IsAccessible` extension property on `ITypeSymbol` because for different type kinds, it can get to be quite convoluted. For example, a type parameter that's used from another type parameter or other odd cases.
-* Filter the list of members such that those members that use a non-public value type cannot be processed.
-* Rerun benchmark tests
+* DONE - Filter the list of members such that those members that use a non-public value type cannot be processed.
+* DONE - Rerun benchmark tests
 * Add tests for `ISymbolExtensions.IsAccessible()`
 
 FUTURE TODO:

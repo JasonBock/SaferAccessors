@@ -1,31 +1,31 @@
 ## FieldUsage
 
-| Method                             | Mean       | Error     | StdDev    | Median     | Ratio | Gen0   | Allocated | Alloc Ratio |
-|----------------------------------- |-----------:|----------:|----------:|-----------:|------:|-------:|----------:|------------:|
-| GetAndSetFieldsViaReflection       | 30.4837 ns | 0.1732 ns | 0.1536 ns | 30.4708 ns | 1.000 | 0.0069 |     120 B |        1.00 |
-| GetAndSetFieldsViaCachedReflection | 20.8945 ns | 0.4318 ns | 0.3828 ns | 21.0489 ns | 0.685 | 0.0069 |     120 B |        1.00 |
-| GetAndSetFieldsViaUnsafeAccessors  |  0.0000 ns | 0.0001 ns | 0.0001 ns |  0.0000 ns | 0.000 |      - |         - |        0.00 |
+| Method                             | Mean       | Error     | StdDev    | Ratio | Gen0   | Allocated | Alloc Ratio |
+|----------------------------------- |-----------:|----------:|----------:|------:|-------:|----------:|------------:|
+| GetAndSetFieldsViaReflection       | 27.1837 ns | 0.0957 ns | 0.0799 ns |  1.00 | 0.0069 |     120 B |        1.00 |
+| GetAndSetFieldsViaCachedReflection | 20.5367 ns | 0.1710 ns | 0.1599 ns |  0.76 | 0.0069 |     120 B |        1.00 |
+| GetAndSetFieldsViaUnsafeAccessors  |  0.7552 ns | 0.0043 ns | 0.0038 ns |  0.03 |      - |         - |        0.00 |
 
 ## MethodUsage
 
 | Method                     | Mean       | Error     | StdDev    | Ratio | Gen0   | Allocated | Alloc Ratio |
 |--------------------------- |-----------:|----------:|----------:|------:|-------:|----------:|------------:|
-| ComputeViaReflection       | 21.0474 ns | 0.1311 ns | 0.1162 ns | 1.000 | 0.0046 |      80 B |        1.00 |
-| ComputeViaCachedReflection | 11.2762 ns | 0.0869 ns | 0.0725 ns | 0.536 | 0.0046 |      80 B |        1.00 |
-| ComputeViaUnsafeAccessors  |  0.0081 ns | 0.0094 ns | 0.0088 ns | 0.000 |      - |         - |        0.00 |
+| ComputeViaReflection       | 17.5139 ns | 0.1606 ns | 0.1502 ns |  1.00 | 0.0046 |      80 B |        1.00 |
+| ComputeViaCachedReflection | 11.9096 ns | 0.1033 ns | 0.0966 ns |  0.68 | 0.0046 |      80 B |        1.00 |
+| ComputeViaUnsafeAccessors  |  0.7491 ns | 0.0071 ns | 0.0066 ns |  0.04 |      - |         - |        0.00 |
 
 ## PropertyUsage
 
-| Method                                 | Mean       | Error     | StdDev    | Median     | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|--------------------------------------- |-----------:|----------:|----------:|-----------:|------:|--------:|-------:|----------:|------------:|
-| GetAndSetPropertiesViaReflection       | 38.1893 ns | 0.7687 ns | 0.8544 ns | 38.3957 ns | 1.000 |    0.03 | 0.0069 |     120 B |        1.00 |
-| GetAndSetPropertiesViaCachedReflection | 27.2610 ns | 0.1754 ns | 0.1641 ns | 27.2966 ns | 0.714 |    0.02 | 0.0069 |     120 B |        1.00 |
-| GetAndSetPropertiesViaUnsafeAccessors  |  0.0090 ns | 0.0078 ns | 0.0073 ns |  0.0134 ns | 0.000 |    0.00 |      - |         - |        0.00 |
+| Method                                 | Mean       | Error     | StdDev    | Ratio | Gen0   | Allocated | Alloc Ratio |
+|--------------------------------------- |-----------:|----------:|----------:|------:|-------:|----------:|------------:|
+| GetAndSetPropertiesViaReflection       | 34.7732 ns | 0.4492 ns | 0.4202 ns |  1.00 | 0.0069 |     120 B |        1.00 |
+| GetAndSetPropertiesViaCachedReflection | 28.0689 ns | 0.1235 ns | 0.1095 ns |  0.81 | 0.0069 |     120 B |        1.00 |
+| GetAndSetPropertiesViaUnsafeAccessors  |  0.7680 ns | 0.0038 ns | 0.0035 ns |  0.02 |      - |         - |        0.00 |
 
 ## ConstructorUsage
 
-| Method                    | Mean       | Error     | StdDev    | Median     | Ratio | RatioSD | Gen0   | Allocated | Alloc Ratio |
-|-------------------------- |-----------:|----------:|----------:|-----------:|------:|--------:|-------:|----------:|------------:|
-| CreateViaReflection       | 49.2450 ns | 0.6817 ns | 0.6376 ns | 49.0103 ns | 1.000 |    0.02 | 0.0106 |     184 B |        1.00 |
-| CreateViaCachedReflection | 10.5868 ns | 0.0473 ns | 0.0419 ns | 10.6044 ns | 0.215 |    0.00 | 0.0032 |      56 B |        0.30 |
-| CreateViaUnsafeAccessors  |  0.0349 ns | 0.0216 ns | 0.0202 ns |  0.0270 ns | 0.001 |    0.00 |      - |         - |        0.00 |
+| Method                    | Mean       | Error     | StdDev    | Ratio | Gen0   | Allocated | Alloc Ratio |
+|-------------------------- |-----------:|----------:|----------:|------:|-------:|----------:|------------:|
+| CreateViaReflection       | 51.6488 ns | 0.8623 ns | 0.8066 ns |  1.00 | 0.0106 |     184 B |        1.00 |
+| CreateViaCachedReflection | 10.0544 ns | 0.0609 ns | 0.0540 ns |  0.19 | 0.0032 |      56 B |        0.30 |
+| CreateViaUnsafeAccessors  |  0.7545 ns | 0.0045 ns | 0.0042 ns |  0.01 |      - |         - |        0.00 |
