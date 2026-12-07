@@ -53,6 +53,9 @@ internal sealed class AccessorBuilder
 
 		var extensionTargets = new ExtensionTargets(type);
 
+		// We filter out members that have types
+		// that are value types and are not inaccessible,
+		// because you can't use [UnsafeAccessorType] in those cases.
 		foreach (var field in this.Model.Fields)
 		{
 			FieldAccessorBuilder.Build(indentWriter, field, type, extensionTargets);

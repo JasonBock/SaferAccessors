@@ -43,6 +43,7 @@ internal sealed class TypeReferenceModelContext
 			this.FullyQualifiedName = type.GetFullyQualifiedName(modelContext.SemanticModel.Compilation);
 			this.SymbolKind = type.Kind;
 			this.IsStatic = type.IsStatic;
+			this.IsValueType = type.IsValueType;
 			this.IsAccessible = type.IsAccessible(modelContext.SemanticModel.Compilation.Assembly);
 
 			if (type is INamedTypeSymbol namedTypeSymbol)
@@ -138,6 +139,7 @@ internal sealed class TypeReferenceModelContext
 		public bool IsAccessible { get; }
 		public bool IsGeneric { get; }
 		public bool IsStatic { get; }
+		public bool IsValueType { get; }
 		public string Name { get; }
 		public string? Namespace { get; }
 		public SymbolKind SymbolKind { get; }

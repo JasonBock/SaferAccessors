@@ -20,6 +20,15 @@ internal static class SaferAccessorsGeneratorTests
 	}
 
 	[Test]
+	public static void CreateWithPrivateTypeUsedInParameter()
+	{
+		var identityType = Type.GetType("SaferAccessors.Analysis.IntegrationTests.Referenced.Identity, SaferAccessors.Analysis.IntegrationTests.Referenced")!;
+		var identity = Activator.CreateInstance(identityType)!;
+		var holder = Holder.New(identity);
+		Assert.That(holder.Value, Is.SameAs(identity));
+	}
+
+	[Test]
 	public static void InvokeWithPrivateTypeUsedInParameter()
 	{
 		var identityType = Type.GetType("SaferAccessors.Analysis.IntegrationTests.Referenced.Identity, SaferAccessors.Analysis.IntegrationTests.Referenced")!;
@@ -46,5 +55,18 @@ internal static class SaferAccessorsGeneratorTests
 		var identity = Activator.CreateInstance(identityType)!;
 		var holder = new GenericHolder<string>();
 		Assert.That(holder.ProcessFromMethodUsingIdentity(identity, "value"), Is.EqualTo(5));
+	}
+
+	[Test]
+	public static void InvokeWithPrivateTypeUsedInProperty()
+	{
+		var identityType = Type.GetType("SaferAccessors.Analysis.IntegrationTests.Referenced.Identity, SaferAccessors.Analysis.IntegrationTests.Referenced")!;
+		var identity = Activator.CreateInstance(identityType)!;
+		var holder = new Holder
+		{
+			Value = identity
+		};
+
+		Assert.That(holder.Value, Is.SameAs(identity));
 	}
 }

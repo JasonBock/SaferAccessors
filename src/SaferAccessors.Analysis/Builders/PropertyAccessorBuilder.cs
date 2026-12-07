@@ -1,7 +1,6 @@
 ﻿using SaferAccessors.Analysis.Extensions;
 using SaferAccessors.Analysis.Models;
 using System.CodeDom.Compiler;
-using System.Reflection.Metadata;
 
 namespace SaferAccessors.Analysis.Builders;
 
@@ -13,9 +12,9 @@ internal static class PropertyAccessorBuilder
 			type.IsGeneric ?
 				$"<{type.TypeParameterNames}>" :
 				null;
-		var propertyType = 
-			property.Type.IsAccessible ? 
-				property.Type.FullyQualifiedName : 
+		var propertyType =
+			property.Type.IsAccessible ?
+				property.Type.FullyQualifiedName :
 				"object";
 
 		if (property.IsStatic)
@@ -53,7 +52,7 @@ internal static class PropertyAccessorBuilder
 				$$"""
 				extension{{typeParameterNames}}({{extensionTargets.SelfReference}})
 				{
-					public {{property.Type.FullyQualifiedName}} {{property.Name}}
+					public {{propertyType}} {{property.Name}}
 					{
 				""");
 			indentWriter.Indent += 2;
@@ -80,17 +79,23 @@ internal static class PropertyAccessorBuilder
 
 	internal static void BuildAccessor(IndentedTextWriter indentWriter, PropertyModel property, ExtensionTargets extensionTargets)
 	{
-		var propertyType = 
-			property.Type.IsAccessible ? 
+		var propertyType =
+			property.Type.IsAccessible ?
 				property.Type.FullyQualifiedName :
-				$"""[global::System.Runtime.CompilerServices.UnsafeAccessorType("{property.Type.AccessibleName}")] object""";
-		var accessorKind = 
-			property.IsStatic ? 
-				"StaticMethod" : 
-				"Method";	
+				"object";
+		var accessorKind =
+			property.IsStatic ?
+				"StaticMethod" :
+				"Method";
 
 		if (property.HasGet)
 		{
+			if (!property.Type.IsAccessible)
+			{
+				indentWriter.WriteLine(
+					$"""[return: global::System.Runtime.CompilerServices.UnsafeAccessorType("{property.Type.AccessibleName}")]""");
+			}
+
 			indentWriter.WriteLines(
 				$$"""
 				[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.{{accessorKind}}, Name = "get_{{property.Name}}")]
@@ -101,10 +106,15 @@ internal static class PropertyAccessorBuilder
 
 		if (property.HasSet)
 		{
+			var propertyAccessor =
+				property.Type.IsAccessible ?
+					"" :
+					$"""[global::System.Runtime.CompilerServices.UnsafeAccessorType("{property.Type.AccessibleName}")] """;
+
 			indentWriter.WriteLines(
 				$$"""
 				[global::System.Runtime.CompilerServices.UnsafeAccessor(global::System.Runtime.CompilerServices.UnsafeAccessorKind.{{accessorKind}}, Name = "set_{{property.Name}}")]
-				public static extern void Set{{property.Name}}({{extensionTargets.SelfReference}}, {{propertyType}} value);
+				public static extern void Set{{property.Name}}({{extensionTargets.SelfReference}}, {{propertyAccessor}}{{propertyType}} value);
 				
 				""");
 		}

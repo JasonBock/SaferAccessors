@@ -11,6 +11,7 @@ internal interface ITypeReferenceModel
 	internal bool IsAccessible { get; }
 	internal bool IsGeneric { get; }
 	internal bool IsStatic { get; }
+	internal bool IsValueType { get; }
 	internal string Name { get; }
 	internal string? Namespace { get; }
 	internal SymbolKind SymbolKind { get; }
