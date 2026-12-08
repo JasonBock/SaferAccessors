@@ -55,7 +55,7 @@ internal static class IndexerAccessorBuilder
 				$$"""
 				extension{{typeParameterNames}}({{extensionTargets.SelfReference}})
 				{
-					public {{propertyType}} {{indexer.Name}}
+					public {{propertyType}} this[{{parameters}}]
 					{
 				""");
 			indentWriter.Indent += 2;

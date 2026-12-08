@@ -62,7 +62,7 @@ internal sealed record AccessorMapModel
 				}
 			}
 			else if (member is IPropertySymbol property &&
-				property.CanBeReferencedByName &&
+				(property.IsIndexer || property.CanBeReferencedByName) &&
 				((property.GetMethod is not null && property.GetMethod.DeclaredAccessibility == Accessibility.Private) ||
 				(property.SetMethod is not null && property.SetMethod.DeclaredAccessibility == Accessibility.Private)))
 			{
