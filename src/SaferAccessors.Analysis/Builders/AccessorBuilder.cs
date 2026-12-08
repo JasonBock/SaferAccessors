@@ -73,12 +73,18 @@ internal sealed class AccessorBuilder
 
 		foreach (var property in this.Model.Properties)
 		{
-			PropertyAccessorBuilder.Build(indentWriter, property, type, extensionTargets);
+			if (property.IsIndexer)
+			{
+				IndexerAccessorBuilder.Build(indentWriter, property, type, extensionTargets);
+			}
+			else
+			{
+				PropertyAccessorBuilder.Build(indentWriter, property, type, extensionTargets);
+			}
 		}
 
-		// build the private nested static class that contains
+		// Build the private nested static class that contains
 		// the attributed members.
-
 		var typeConstraints =
 			type.Constraints.Length > 0 ?
 				$" {string.Join(" ", type.Constraints)}" :
@@ -112,7 +118,14 @@ internal sealed class AccessorBuilder
 
 		foreach (var property in this.Model.Properties)
 		{
-			PropertyAccessorBuilder.BuildAccessor(indentWriter, property, extensionTargets);
+			if (property.IsIndexer)
+			{
+				IndexerAccessorBuilder.BuildAccessor(indentWriter, property, extensionTargets);
+			}
+			else
+			{
+				PropertyAccessorBuilder.BuildAccessor(indentWriter, property, extensionTargets);
+			}
 		}
 
 		indentWriter.Indent--;

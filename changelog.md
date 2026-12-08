@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 * Loading types from metadata sources is supported (issue [#10](https://github.com/JasonBock/SaferAccessors/issues/10))
 * Non-public types are now handled with `[UnsafeAccessorType]` (issue [#6](https://github.com/JasonBock/SaferAccessors/issues/6))
+* Indexers are now supported (issue [#8](https://github.com/JasonBock/SaferAccessors/issues/8))
 
 ## [0.1.0] - 2026.11.03
 

@@ -1,5 +1,4 @@
 ﻿using Microsoft.CodeAnalysis;
-using SaferAccessors.Analysis.Extensions;
 
 namespace SaferAccessors.Analysis.Models;
 
@@ -62,7 +61,7 @@ internal sealed record AccessorMapModel
 					}
 				}
 			}
-			else if (member is IPropertySymbol property && !property.IsIndexer &&
+			else if (member is IPropertySymbol property &&
 				property.CanBeReferencedByName &&
 				((property.GetMethod is not null && property.GetMethod.DeclaredAccessibility == Accessibility.Private) ||
 				(property.SetMethod is not null && property.SetMethod.DeclaredAccessibility == Accessibility.Private)))
