@@ -20,64 +20,33 @@ internal static class IndexerAccessorBuilder
 			indexer.Parameters.Select(parameter => $"{(parameter.Type.IsAccessible ? parameter.Type.FullyQualifiedName : "object")} {parameter.Name}"));
 		var parameterNames = string.Join(", ", indexer.Parameters.Select(parameter => parameter.Name));
 
-		if (indexer.IsStatic)
-		{
-			indentWriter.WriteLines(
-				$$"""
-				extension{{typeParameterNames}}({{type.FullyQualifiedName}})
+		// Note: indexers can't be static.
+		indentWriter.WriteLines(
+			$$"""
+			extension{{typeParameterNames}}({{extensionTargets.SelfReference}})
+			{
+				public {{propertyType}} this[{{parameters}}]
 				{
-					public static {{propertyType}} this[{{parameters}}]
-					{
-				""");
-			indentWriter.Indent += 2;
+			""");
+		indentWriter.Indent += 2;
 
-			if (indexer.HasGet)
-			{
-				indentWriter.WriteLine($"get => {type.Name}Accessors{typeParameterNames}.get_Item((null as {extensionTargets.SelfTargeting})!, {parameterNames});");
-			}
-
-			if (indexer.HasSet)
-			{
-				indentWriter.WriteLine($"set => {type.Name}Accessors{typeParameterNames}.set_Item((null as {extensionTargets.SelfTargeting})!, {parameterNames}, value);");
-			}
-
-			indentWriter.Indent -= 2;
-			indentWriter.WriteLines(
-				$$"""
-					}
-				}
-				
-				""");
-		}
-		else
+		if (indexer.HasGet)
 		{
-			indentWriter.WriteLines(
-				$$"""
-				extension{{typeParameterNames}}({{extensionTargets.SelfReference}})
-				{
-					public {{propertyType}} this[{{parameters}}]
-					{
-				""");
-			indentWriter.Indent += 2;
-
-			if (indexer.HasGet)
-			{
-				indentWriter.WriteLine($"get => {type.Name}Accessors{typeParameterNames}.get_Item(self, {parameterNames});");
-			}
-
-			if (indexer.HasSet)
-			{
-				indentWriter.WriteLine($"set => {type.Name}Accessors{typeParameterNames}.set_Item(self, {parameterNames}, value);");
-			}
-
-			indentWriter.Indent -= 2;
-			indentWriter.WriteLines(
-				"""
-					}
-				}
-
-				""");
+			indentWriter.WriteLine($"get => {type.Name}Accessors{typeParameterNames}.get_Item(self, {parameterNames});");
 		}
+
+		if (indexer.HasSet)
+		{
+			indentWriter.WriteLine($"set => {type.Name}Accessors{typeParameterNames}.set_Item(self, {parameterNames}, value);");
+		}
+
+		indentWriter.Indent -= 2;
+		indentWriter.WriteLines(
+			"""
+				}
+			}
+
+			""");
 	}
 
 	internal static void BuildAccessor(IndentedTextWriter indentWriter, PropertyModel indexer, ExtensionTargets extensionTargets)
@@ -86,10 +55,7 @@ internal static class IndexerAccessorBuilder
 			indexer.Type.IsAccessible ?
 				indexer.Type.FullyQualifiedName :
 				"object";
-		var accessorKind =
-			indexer.IsStatic ?
-				"StaticMethod" :
-				"Method";
+		var accessorKind = "Method";
 		var parameters = string.Join(", ",
 			indexer.Parameters.Select(parameter => $"{(parameter.Type.IsAccessible ? parameter.Type.FullyQualifiedName : "object")} {parameter.Name}"));
 
