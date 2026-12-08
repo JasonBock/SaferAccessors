@@ -14,6 +14,8 @@
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.FieldAccessorGeneratorTestTypes.TestWithReadOnlyStaticDeclaredOnStaticType))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.FieldAccessorGeneratorTestTypes.TestWithReadOnlyStaticDeclaredOnStaticType<>))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.IndexerAccessorGeneratorTestTypes.TestWithInstance))]
+[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.IndexerAccessorGeneratorTestTypes.TestWithInstance<>))]
+[assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.IndexerAccessorGeneratorTestTypes.TestWithMixedAccessibility))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.MethodAccessorGeneratorTestTypes.TestWithConstraintsOnMethod))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.MethodAccessorGeneratorTestTypes.TestWithConstraintsOnType<>))]
 [assembly: global::SaferAccessors.UnsafeAccessorMap(typeof(global::SaferAccessors.Analysis.IntegrationTests.MethodAccessorGeneratorTestTypes.TestWithInstance))]

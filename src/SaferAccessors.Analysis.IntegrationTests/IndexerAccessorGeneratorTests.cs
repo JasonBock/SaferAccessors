@@ -20,37 +20,31 @@ public class TestWithInstance
 
 public class TestWithMixedAccessibility
 {
-	public int Id { get; private set; }
+	private string data;
+
+	public TestWithMixedAccessibility(string data) =>
+		this.data = data;
+
+	public int this[string key]
+	{
+		get => this.data.Length;
+		private set => this.data = key;
+	}
 }
 
 public class TestWithInstance<T>
 {
+	private T data;
+
+	public TestWithInstance(T data) =>
+		this.data = data;
+
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-	private T Id { get; set; }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-}
-
-public class TestWithStatic
-{
-	private static int Id { get; set; }
-}
-
-public class TestWithStatic<T>
-{
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-	private static T Id { get; set; }
-#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-}
-
-public static class TestWithStaticDeclaredOnStaticType
-{
-	private static int Id { get; set; }
-}
-
-public static class TestWithStaticDeclaredOnStaticType<T>
-{
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-	private static T Id { get; set; }
+	private int this[T key]
+	{
+		get => this.data!.ToString()!.Length;
+		set => this.data = key;
+	}
 #pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 }
 
@@ -64,49 +58,19 @@ internal static class IndexerAccessorGeneratorTest
 		Assert.That(test["a"], Is.EqualTo(5));
 	}
 
-	//[Test]
-	//public static void RoundtripWithMixedAccessibility()
-	//{
-	//	var test = new TestWithMixedAccessibility();
-	//	TestWithMixedAccessibilityExtensions.set_Id(test, 22);
-	//	Assert.That(test.Id, Is.EqualTo(22));
-	//}
+	[Test]
+	public static void RoundtripWithMixedAccessibility()
+	{
+		var test = new TestWithMixedAccessibility("");
+		TestWithMixedAccessibilityExtensions.set_Item(test, "hello", 22);
+		Assert.That(test["a"], Is.EqualTo(5));
+	}
 
-	//[Test]
-	//public static void RoundtripInstanceOnGenericType()
-	//{
-	//	var test = new TestWithInstance<int>
-	//	{
-	//		Id = 22
-	//	};
-	//	Assert.That(test.Id, Is.EqualTo(22));
-	//}
-
-	//[Test]
-	//public static void RoundtripStatic()
-	//{
-	//	TestWithStatic.Id = 22;
-	//	Assert.That(TestWithStatic.Id, Is.EqualTo(22));
-	//}
-
-	//[Test]
-	//public static void RoundtripStaticOnGenericType()
-	//{
-	//	TestWithStatic<int>.Id = 22;
-	//	Assert.That(TestWithStatic<int>.Id, Is.EqualTo(22));
-	//}
-
-	//[Test]
-	//public static void RoundtripStaticDeclaredOnStaticType()
-	//{
-	//	TestWithStaticDeclaredOnStaticType.Id = 22;
-	//	Assert.That(TestWithStaticDeclaredOnStaticType.Id, Is.EqualTo(22));
-	//}
-
-	//[Test]
-	//public static void RoundtripStaticDeclaredOnStaticGenericType()
-	//{
-	//	TestWithStaticDeclaredOnStaticType<int>.Id = 22;
-	//	Assert.That(TestWithStaticDeclaredOnStaticType<int>.Id, Is.EqualTo(22));
-	//}
+	[Test]
+	public static void RoundtripInstanceOnGenericType()
+	{
+		var test = new TestWithInstance<string>("");
+		test["hello"] = 1;
+		Assert.That(test["a"], Is.EqualTo(5));
+	}
 }
